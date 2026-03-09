@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KeyWorld - 全球键帽键盘收藏馆</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0FEFFF;
+            --primary-dark: #00C4CC;
+            --primary-light: #E6FFFE;
+            --text-dark: #1A1A1A;
+            --text-gray: #666666;
+            --text-light: #999999;
+            --bg-white: #FFFFFF;
+            --bg-light: #F8FAFB;
+            --border: #E5E5E5;
+            --shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            background: var(--bg-white);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        nav a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--primary-dark);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-dark);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 24px 100px;
+            text-align: center;
+            background: linear-gradient(180deg, var(--bg-light) 0%, var(--bg-white) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, var(--primary-light) 0%, transparent 70%);
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--text-dark) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-btns .btn {
+            padding: 14px 32px;
+            font-size: 16px;
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            gap: 48px;
+            justify-content: center;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* Section */
+        .section {
+            padding: 80px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-gray);
+            font-size: 16px;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--primary-light);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        /* Gallery Grid */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            background: var(--bg-light);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+        }
+
+        .gallery-overlay h4 {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .gallery-overlay p {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+
+        .category-tag {
+            padding: 10px 24px;
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            font-size: 14px;
+            color: var(--text-gray);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .category-tag:hover,
+        .category-tag.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Keyboard Grid */
+        .keyboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .keyboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .keyboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .keyboard-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .keyboard-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .keyboard-img {
+            height: 200px;
+            background: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .keyboard-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .keyboard-img-placeholder {
+            font-size: 80px;
+            opacity: 0.3;
+        }
+
+        .keyboard-info {
+            padding: 20px;
+        }
+
+        .keyboard-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .keyboard-info p {
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+
+        .keyboard-tags {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 4px 10px;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-light);
+            padding: 60px 24px 30px;
+            margin-top: 80px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .footer-inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .footer-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .footer-col h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .footer-col a {
+            display: block;
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 12px;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: var(--primary-dark);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                background: none;
+                border: none;
+                font-size: 24px;
+                cursor: pointer;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .stats {
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">⌨️</div>
+                <span>KeyWorld</span>
+            </div>
+            <nav>
+                <a href="#home">首页</a>
+                <a href="#gallery">键帽 gallery</a>
+                <a href="#keyboards">键盘展示</a>
+                <a href="#about">关于我们</a>
+            </nav>
+            <div class="header-actions">
+                <a href="#" class="btn btn-outline">登录</a>
+                <a href="#" class="btn btn-primary">开始分享</a>
+            </div>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="badge">
+                <span>🎉</span> 全球键帽爱好者社区
+            </div>
+            <h1>探索键帽与键盘的<br>无限可能</h1>
+            <p>这里是全球键帽和机械键盘爱好者的聚集地。我们分享最美键帽、评测优质键盘、探索客制化世界。</p>
+            <div class="hero-btns">
+                <a href="#gallery" class="btn btn-primary">浏览键帽</a>
+                <a href="#keyboards" class="btn btn-outline">查看键盘</a>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-num">500+</div>
+                    <div class="stat-label">键帽收藏</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">200+</div>
+                    <div class="stat-label">键盘型号</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">50+</div>
+                    <div class="stat-label">品牌</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keycap Gallery -->
+    <section class="section" id="gallery">
+        <div class="section-header">
+            <h2>键帽 gallery</h2>
+            <p>精选全球精美键帽，每一款都是艺术品</p>
+        </div>
+        <div class="categories">
+            <span class="category-tag active">全部</span>
+            <span class="category-tag">GMK</span>
+            <span class="category-tag">SA Profile</span>
+            <span class="category-tag">Cherry Profile</span>
+            <span class="category-tag">OEM Profile</span>
+            <span class="category-tag">PBT</span>
+        </div>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=400&h=400&fit=crop" alt="GMK Botanical">
+                <div class="gallery-overlay">
+                    <h4>GMK Botanical</h4>
+                    <p>自然植物主题 · SA Profile</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1595225476474-87563907a212?w=400&h=400&fit=crop" alt="GMK Cherry Blossom">
+                <div class="gallery-overlay">
+                    <h4>GMK Sakura</h4>
+                    <p>樱花主题 · Cherry Profile</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&h=400&fit=crop" alt="GMK Laser">
+                <div class="gallery-overlay">
+                    <h4>GMK Laser</h4>
+                    <p>赛博朋克 · SA Profile</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1601445638532-3c6f6c3aa1d6?w=400&h=400&fit=crop" alt="GMK Olivia">
+                <div class="gallery-overlay">
+                    <h4>GMK Olivia</h4>
+                    <p>粉黑经典 · SA Profile</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1558050032-160f36233a07?w=400&h=400&fit=crop" alt="GMK WoB">
+                <div class="gallery-overlay">
+                    <h4>GMK White on Black</h4>
+                    <p>黑白经典 · SA Profile</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1615680022647-99c397cbcaea?w=400&h=400&fit=crop" alt="GMK Mizu">
+                <div class="gallery-overlay">
+                    <h4>GMK Mizu</h4>
+                    <p>水主题 · SA Profile</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1625794084867-8ddd239946b1?w=400&h=400&fit=crop" alt="GMK Nautilus">
+                <div class="gallery-overlay">
+                    <h4>GMK Nautilus</h4>
+                    <p>潜水艇主题 · SA Profile</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1544652478-6653e09f18a2?w=400&h=400&fit=crop" alt="GMK Coffee">
+                <div class="gallery-overlay">
+                    <h4>GMK Coffee</h4>
+                    <p>咖啡主题 · Cherry Profile</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keyboards -->
+    <section class="section" id="keyboards" style="background: var(--bg-light);">
+        <div class="section-header">
+            <h2>键盘展示</h2>
+            <p>最新最热的机械键盘推荐</p>
+        </div>
+        <div class="keyboard-grid">
+            <div class="keyboard-card">
+                <div class="keyboard-img">
+                    <img src="https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=400&h=300&fit=crop" alt="Keychron Q1">
+                </div>
+                <div class="keyboard-info">
+                    <h3>Keychron Q1 Pro</h3>
+                    <p>75% 配列，全铝机身，无线蓝牙双模，Gasket 结构</p>
+                    <div class="keyboard-tags">
+                        <span class="tag">75%</span>
+                        <span class="tag">无线</span>
+                        <span class="tag">铝壳</span>
+                    </div>
+                </div>
+            </div>
+            <div class="keyboard-card">
+                <div class="keyboard-img">
+                    <img src="https://images.unsplash.com/photo-1595225476474-87563907a212?w=400&h=300&fit=crop" alt="HHKB">
+                </div>
+                <div class="keyboard-info">
+                    <h3>HHKB Professional Hybrid</h3>
+                    <p>静电容键盘，Topre 结构，60% 配列</p>
+                    <div class="keyboard-tags">
+                        <span class="tag">静电容</span>
+                        <span class="tag">60%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="keyboard-card">
+                <div class="keyboard-img">
+                    <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&h=300&fit=crop" alt="Mode Sonnet">
+                </div>
+                <div class="keyboard-info">
+                    <h3>Mode Sonnet</h3>
+                    <p>65% 配列，Gasket 结构，铝制外壳</p>
+                    <div class="keyboard-tags">
+                        <span class="tag">65%</span>
+                        <span class="tag">Gasket</span>
+                    </div>
+                </div>
+            </div>
+            <div class="keyboard-card">
+                <div class="keyboard-img">
+                    <img src="https://images.unsplash.com/photo-1601445638532-3c6f6c3aa1d6?w=400&h=300&fit=crop" alt="Zoom65">
+                </div>
+                <div class="keyboard-info">
+                    <h3>Zoom65 Essential Edition V2</h3>
+                    <p>65% 配列，入门首选，性价比极高</p>
+                    <div class="keyboard-tags">
+                        <span class="tag">65%</span>
+                        <span class="tag">入门</span>
+                    </div>
+                </div>
+            </div>
+            <div class="keyboard-card">
+                <div class="keyboard-img">
+                    <img src="https://images.unsplash.com/photo-1558050032-160f36233a07?w=400&h=300&fit=crop" alt="Nuphy Air75">
+                </div>
+                <div class="keyboard-info">
+                    <h3>Nuphy Air75 V2</h3>
+                    <p>75% 轻薄设计，Mac 兼容，无线连接</p>
+                    <div class="keyboard-tags">
+                        <span class="tag">75%</span>
+                        <span class="tag">轻薄</span>
+                    </div>
+                </div>
+            </div>
+            <div class="keyboard-card">
+                <div class="keyboard-img">
+                    <img src="https://images.unsplash.com/photo-1615680022647-99c397cbcaea?w=400&h=300&fit=crop" alt="Razer Huntsman">
+                </div>
+                <div class="keyboard-info">
+                    <h3>Razer Huntsman Mini</h3>
+                    <p>60% 配列，光学轴体，RGB 灯效</p>
+                    <div class="keyboard-tags">
+                        <span class="tag">60%</span>
+                        <span class="tag">游戏</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section">
+        <div class="section-header">
+            <h2>为什么选择我们</h2>
+            <p>全球键帽爱好者的一站式平台</p>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">📸</div>
+                <h3>丰富图库</h3>
+                <p>收录数千款键帽高清图片，助你了解每一款键帽的细节与配色</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">⭐</div>
+                <h3>专业评测</h3>
+                <p>来自资深玩家的真实使用体验，客观评价键帽手感与做工</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🌍</div>
+                <h3>全球视野</h3>
+                <p>汇集日本、欧美、国产等全球热门键帽品牌与款式</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">💬</div>
+                <h3>社区交流</h3>
+                <p>与全球键帽爱好者分享收藏，交流心得，讨论客制化</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>关于 KeyWorld</h4>
+                <a href="#">关于我们</a>
+                <a href="#">加入我们</a>
+                <a href="#">联系方式</a>
+            </div>
+            <div class="footer-col">
+                <h4>热门内容</h4>
+                <a href="#">键帽推荐</a>
+                <a href="#">键盘测评</a>
+                <a href="#">客制化教程</a>
+            </div>
+            <div class="footer-col">
+                <h4>常见问题</h4>
+                <a href="#">如何上传</a>
+                <a href="#">图片要求</a>
+                <a href="#">版权说明</a>
+            </div>
+            <div class="footer-col">
+                <h4>关注我们</h4>
+                <a href="#">微信公众号</a>
+                <a href="#">小红书</a>
+                <a href="#">Bilibili</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 KeyWorld. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Simple interactions
+        document.querySelectorAll('.category-tag').forEach(tag => {
+            tag.addEventListener('click', () => {
+                document.querySelector('.category-tag.active').classList.remove('active');
+                tag.classList.add('active');
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
